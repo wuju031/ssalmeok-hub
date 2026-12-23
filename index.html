@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>쌀먹자판기 | 오늘의 부업·앱테크·게임 수익 계산기</title>
-<meta name="description" content="쌀먹자판기 — 버튼만 누르면 오늘 할 쌀먹이랑 시급이 바로 나옵니다. 오늘의 쌀먹 체크리스트, 제휴·블로그 수익 시뮬레이터(EPC·목표 클릭 수), 게임·포인트 환전 순수익 계산기(환산 시급·꿀통 판정). 설치·로그인 없음.">
+<title>쌀먹자판기 | 오늘 바로 먹는 공공기관 퀴즈·기프티콘·앱테크·환급금</title>
+<meta name="description" content="쌀먹자판기 — 오늘 진행 중인 공공기관·지자체 퀴즈·기프티콘 이벤트, 상시 앱테크·설문, 체험단, 지원금·환급금 조회를 한곳에. 오늘의 쌀먹 체크리스트, 제휴·블로그 수익 시뮬레이터(EPC), 게임·포인트 환전 순수익 계산기까지. 설치·로그인 없음.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0B1410">
 <meta name="format-detection" content="telephone=no">
@@ -86,17 +86,17 @@
     -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
   }
   .tabs{
-    display:grid; grid-template-columns:1fr 1fr; gap:6px;
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px;
     background:var(--card2); border:1px solid var(--line);
     border-radius:16px; padding:6px;
   }
   .tab{
     appearance:none; border:0; background:transparent; color:var(--quiet);
-    font-weight:700; font-size:13px; line-height:1.25; padding:10px 6px; border-radius:11px;
+    font-weight:700; font-size:12px; line-height:1.25; padding:10px 4px; border-radius:11px;
     cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px;
     word-break:keep-all; transition:background .18s, color .18s, box-shadow .18s;
   }
-  .tab .num{font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--gold); opacity:.85}
+  .tab .num{font-size:9.5px; font-weight:800; letter-spacing:.08em; color:var(--gold); opacity:.85}
   .tab[aria-selected="true"]{
     color:#FFFFFF;
     background:linear-gradient(135deg, rgba(61,220,132,.22), rgba(235,203,124,.14));
@@ -262,6 +262,53 @@
   .copy-note{margin:8px 2px 0; min-height:16px; font-size:12px; color:var(--green); font-weight:600}
   .copy-note.err{color:var(--red)}
 
+  /* ---------- today's deals ---------- */
+  .deal-summary{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:10px}
+  .deal-summary .mini{font-size:12px; color:var(--quiet); font-weight:600}
+  .deal-summary .mini b{color:var(--green); font-variant-numeric:tabular-nums}
+  .deal-list{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+  .deal{
+    background:var(--fill); border:1px solid var(--line); border-radius:14px;
+    padding:13px 12px; display:flex; flex-direction:column; gap:7px;
+  }
+  .deal.urgent{
+    border-color:rgba(255,122,115,.45);
+    background:linear-gradient(180deg, rgba(255,122,115,.09), var(--fill) 60%);
+  }
+  .deal.done{opacity:.55}
+  .deal-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .tag{
+    display:inline-flex; align-items:center; font-size:10.5px; font-weight:800;
+    padding:3px 8px; border-radius:99px; letter-spacing:.01em; white-space:nowrap;
+  }
+  .tag.quiz{background:var(--gold-soft); color:var(--gold)}
+  .tag.apptech{background:var(--green-soft); color:var(--green)}
+  .tag.experience{background:rgba(140,170,255,.15); color:#A9C1FF}
+  .tag.refund{background:rgba(255,150,220,.15); color:#FFB3E1}
+  .tag.org{background:rgba(147,167,156,.14); color:var(--quiet)}
+  .tag.dday{margin-left:auto; background:var(--red-soft); color:var(--red); box-shadow:inset 0 0 0 1px rgba(255,122,115,.45)}
+  .tag.dday.normal{background:rgba(147,167,156,.14); color:var(--quiet); box-shadow:none}
+  .deal h3{margin:0; font-size:15px; font-weight:800; line-height:1.35; letter-spacing:-.01em; word-break:keep-all}
+  .deal .prize{font-size:13.5px; font-weight:800; color:var(--gold); line-height:1.4; word-break:keep-all}
+  .deal .meta{font-size:12px; color:var(--quiet); line-height:1.5; word-break:keep-all}
+  .deal .meta b{color:var(--text); font-weight:700}
+  .deal-actions{display:flex; align-items:center; gap:8px; margin-top:3px}
+  .deal-go{
+    flex:1; appearance:none; text-decoration:none; border:1px solid rgba(61,220,132,.35);
+    background:var(--green-soft); color:var(--green); border-radius:11px; padding:10px 12px;
+    font-size:13px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  }
+  .deal-go:hover{filter:brightness(1.08)}
+  .deal-check{
+    display:inline-flex; align-items:center; gap:6px; flex:none; cursor:pointer;
+    font-size:12px; font-weight:700; color:var(--quiet);
+    background:#0A120E; border:1px solid var(--line-strong); border-radius:11px; padding:10px 10px;
+    white-space:nowrap;
+  }
+  .deal-check input{accent-color:var(--green); width:16px; height:16px; margin:0}
+  .deal.done .deal-check{color:var(--green); border-color:rgba(61,220,132,.4)}
+  .deal-empty{margin:0; padding:18px 10px; text-align:center; color:var(--quiet); font-size:13px; background:var(--fill); border:1px dashed var(--line-strong); border-radius:12px}
+
   /* ---------- footer ---------- */
   .foot{padding:26px 16px 40px}
   .author{
@@ -300,7 +347,7 @@
   @media (min-width:560px){
     .card{padding:22px 22px}
     .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .tab{flex-direction:row; gap:8px; font-size:14.5px; padding:12px 8px}
+    .tab{flex-direction:row; gap:6px; font-size:13px; padding:12px 6px}
     .grid{gap:12px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -313,18 +360,22 @@
 <header class="wrap hero">
   <span class="kicker">FREE WEB TOOL · 설치·로그인 없음</span>
   <h1>🍚 <span class="gold">쌀먹</span>자판기</h1>
-  <p class="lede">버튼만 누르면 오늘 할 쌀먹이랑 시급이 바로 나옵니다.</p>
+  <p class="lede">오늘 진행 중인 공공기관 퀴즈·기프티콘부터 앱테크·체험단·숨은 환급금까지, 진짜 먹을 수 있는 쌀먹만 모았습니다.</p>
 </header>
 
 <nav class="tabbar" aria-label="쌀먹 도구 탭">
   <div class="wrap">
     <div class="tabs" role="tablist" aria-label="쌀먹 도구 선택">
-      <button type="button" class="tab" role="tab" id="tab-hub" aria-controls="panel-hub" aria-selected="true" data-tab="hub">
+      <button type="button" class="tab" role="tab" id="tab-deals" aria-controls="panel-deals" aria-selected="true" data-tab="deals">
         <span class="num">TAB 01</span>
+        <span>오늘의 쌀먹</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-hub" aria-controls="panel-hub" aria-selected="false" tabindex="-1" data-tab="hub">
+        <span class="num">TAB 02</span>
         <span>부업·제휴 쌀먹 허브</span>
       </button>
       <button type="button" class="tab" role="tab" id="tab-game" aria-controls="panel-game" aria-selected="false" tabindex="-1" data-tab="game">
-        <span class="num">TAB 02</span>
+        <span class="num">TAB 03</span>
         <span>게임·포인트 순수익</span>
       </button>
     </div>
@@ -333,8 +384,39 @@
 
 <main class="wrap">
 
-  <!-- ============================ TAB 1 ============================ -->
-  <section id="panel-hub" role="tabpanel" aria-labelledby="tab-hub">
+  <!-- ============================ TAB 1: TODAY'S DEALS ============================ -->
+  <section id="panel-deals" role="tabpanel" aria-labelledby="tab-deals">
+
+    <div class="card" id="dealsCard">
+      <div class="card-head">
+        <div>
+          <h2>오늘 바로 먹는 쌀먹</h2>
+          <p class="sub">지금 진행 중인 공공기관·지자체 퀴즈·기프티콘 이벤트와 상시 앱테크·설문, 체험단, 지원금·환급금 조회를 한곳에 모았어요.</p>
+        </div>
+        <div class="chk-meta">
+          <span class="chk-count" id="dealDone">0 / 0</span>
+          <span class="chk-date" id="dealDate">오늘</span>
+        </div>
+      </div>
+
+      <div class="chips" id="dealFilters" role="group" aria-label="쌀먹 카테고리 필터">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-filter="quiz" aria-pressed="false">퀴즈·이벤트</button>
+        <button type="button" class="chip" data-filter="apptech" aria-pressed="false">앱테크·설문</button>
+        <button type="button" class="chip" data-filter="experience" aria-pressed="false">체험단</button>
+        <button type="button" class="chip" data-filter="refund" aria-pressed="false">환급금·지원금</button>
+      </div>
+
+      <div class="deal-list" id="dealList" aria-live="polite">
+        <p class="deal-empty">오늘의 쌀먹을 불러오는 중…</p>
+      </div>
+
+      <p class="note" id="dealNote">참여 전 각 공식 페이지에서 기간·경품을 한 번 더 확인하세요. 마감된 이벤트는 자동으로 숨겨지고, 카드의 링크는 새 탭으로 열립니다.</p>
+    </div>
+  </section>
+
+  <!-- ============================ TAB 2 ============================ -->
+  <section id="panel-hub" role="tabpanel" aria-labelledby="tab-hub" hidden>
 
     <div class="card" id="checklist">
       <div class="card-head">
@@ -428,7 +510,7 @@
     </div>
   </section>
 
-  <!-- ============================ TAB 2 ============================ -->
+  <!-- ============================ TAB 3 ============================ -->
   <section id="panel-game" role="tabpanel" aria-labelledby="tab-game" hidden>
 
     <div class="card" id="game">
@@ -592,7 +674,7 @@
       if (on && focus) b.focus();
     });
     try {
-      history.replaceState(null, '', location.pathname + (name === 'game' ? '#game' : ''));
+      history.replaceState(null, '', location.pathname + (name === 'deals' ? '' : '#' + name));
     } catch (e) { /* file:// or sandboxed */ }
   }
   tabBtns.forEach(function (b, i) {
@@ -609,7 +691,229 @@
       }
     });
   });
-  if (location.hash === '#game') selectTab('game'); else selectTab('hub');
+  if (location.hash === '#game') selectTab('game');
+  else if (location.hash === '#hub') selectTab('hub');
+  else selectTab('deals');
+
+  /* ============================ tab 1: today's deals ============================ */
+  var DEALS_URL = 'deals.json';
+  var DEALS_DONE_KEY = 'ssalmeok_deals_done_v1';
+  var dealItems = [];
+  var dealFilter = 'all';
+  var dealDone = {};
+  var dealsUpdated = '';
+
+  function loadDealDone() {
+    var today = todayStr();
+    var st = null;
+    try { st = JSON.parse(localStorage.getItem(DEALS_DONE_KEY) || 'null'); } catch (e) { st = null; }
+    if (!st || typeof st !== 'object' || st.date !== today || !Array.isArray(st.ids)) {
+      st = { date: today, ids: [] };
+    }
+    var map = {};
+    st.ids.forEach(function (id) { if (typeof id === 'string') map[id] = true; });
+    return map;
+  }
+  function saveDealDone() {
+    try {
+      localStorage.setItem(DEALS_DONE_KEY, JSON.stringify({ date: todayStr(), ids: Object.keys(dealDone) }));
+    } catch (e) { /* storage blocked */ }
+  }
+  function dealDayDiff(deadline) {
+    if (!deadline) return null;
+    var parts = String(deadline).slice(0, 10).split('-');
+    if (parts.length !== 3) return null;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var n = new Date();
+    var t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.round((d.getTime() - t.getTime()) / 86400000);
+  }
+  function isDealExpired(it) {
+    var diff = dealDayDiff(it.deadline);
+    if (diff === null) return false;
+    if (diff > 0) return false;
+    if (diff < 0) return true;
+    // D-0: if the deadline timestamp has already passed, treat as expired
+    var ts = Date.parse(it.deadline);
+    return isFinite(ts) && ts < Date.now();
+  }
+  var CAT_LABEL = { quiz: '퀴즈·이벤트', apptech: '앱테크·설문', experience: '체험단', refund: '환급금·지원금' };
+
+  function renderDeals() {
+    var list = $('dealList');
+    if (!list) return;
+    list.innerHTML = '';
+
+    var visible = dealItems.filter(function (it) { return !isDealExpired(it); });
+    var filtered = visible.filter(function (it) { return dealFilter === 'all' || it.category === dealFilter; });
+    filtered.sort(function (a, b) {
+      var da = dealDayDiff(a.deadline), db = dealDayDiff(b.deadline);
+      if (da === null && db === null) return 0;
+      if (da === null) return 1;
+      if (db === null) return -1;
+      return da - db;
+    });
+
+    if (!filtered.length) {
+      var empty = document.createElement('p');
+      empty.className = 'deal-empty';
+      empty.textContent = '이 카테고리에 지금 열려 있는 쌀먹이 없어요. 다른 필터를 눌러 보세요.';
+      list.appendChild(empty);
+    }
+
+    filtered.forEach(function (it) {
+      var diff = dealDayDiff(it.deadline);
+      var done = !!dealDone[it.id];
+
+      var li = document.createElement('article');
+      li.className = 'deal' + (diff !== null && diff <= 3 ? ' urgent' : '') + (done ? ' done' : '');
+      li.setAttribute('data-id', it.id);
+      li.setAttribute('data-category', it.category || '');
+
+      var top = document.createElement('div');
+      top.className = 'deal-top';
+      var cat = document.createElement('span');
+      cat.className = 'tag ' + (it.category || 'quiz');
+      cat.textContent = CAT_LABEL[it.category] || '쌀먹';
+      top.appendChild(cat);
+      if (it.badge) {
+        var bdg = document.createElement('span');
+        bdg.className = 'tag org';
+        bdg.textContent = it.badge;
+        top.appendChild(bdg);
+      }
+      var dd = document.createElement('span');
+      if (diff === null) {
+        dd.className = 'tag dday normal';
+        dd.textContent = it.deadline_label || '상시';
+      } else if (diff <= 3) {
+        dd.className = 'tag dday';
+        dd.textContent = 'D-' + diff + ' · 마감 임박';
+      } else {
+        dd.className = 'tag dday normal';
+        dd.textContent = 'D-' + diff;
+      }
+      top.appendChild(dd);
+      li.appendChild(top);
+
+      var h = document.createElement('h3');
+      h.textContent = it.title || '';
+      li.appendChild(h);
+
+      if (it.prize) {
+        var pz = document.createElement('p');
+        pz.className = 'prize';
+        pz.style.margin = '0';
+        pz.textContent = '🎁 ' + it.prize;
+        li.appendChild(pz);
+      }
+
+      var meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.style.margin = '0';
+      var orgTxt = (it.org ? it.org + ' · ' : '') + '마감 ' + (it.deadline_label || '상시');
+      meta.innerHTML = '';
+      var b1 = document.createElement('b');
+      b1.textContent = orgTxt;
+      meta.appendChild(b1);
+      if (it.effort) meta.appendChild(document.createTextNode(' · ' + it.effort));
+      if (it.announce) meta.appendChild(document.createTextNode(' · 발표 ' + it.announce));
+      if (it.condition) {
+        meta.appendChild(document.createElement('br'));
+        meta.appendChild(document.createTextNode(it.condition));
+      }
+      li.appendChild(meta);
+
+      var act = document.createElement('div');
+      act.className = 'deal-actions';
+      var a = document.createElement('a');
+      a.className = 'deal-go';
+      a.href = it.url || '#';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = (it.category === 'quiz' ? '지금 참여하기 ↗' : '바로 가기 ↗');
+      act.appendChild(a);
+
+      var lbl = document.createElement('label');
+      lbl.className = 'deal-check';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = done;
+      cb.setAttribute('data-role', 'deal-check');
+      cb.setAttribute('aria-label', (it.title || '쌀먹') + ' 오늘 참여 완료');
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode('오늘 참여 완료'));
+      act.appendChild(lbl);
+      li.appendChild(act);
+
+      list.appendChild(li);
+    });
+
+    var doneCount = visible.filter(function (it) { return !!dealDone[it.id]; }).length;
+    $('dealDone').textContent = doneCount + ' / ' + visible.length;
+    $('dealDate').textContent = '기준 ' + (dealsUpdated || todayStr());
+  }
+
+  function bindDealUi() {
+    var filters = $('dealFilters');
+    if (filters) {
+      filters.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('[data-filter]') : null;
+        if (!btn) return;
+        dealFilter = btn.getAttribute('data-filter') || 'all';
+        Array.prototype.forEach.call(filters.querySelectorAll('[data-filter]'), function (c) {
+          c.setAttribute('aria-pressed', c === btn ? 'true' : 'false');
+        });
+        renderDeals();
+      });
+    }
+    var list = $('dealList');
+    if (list) {
+      list.addEventListener('change', function (e) {
+        var cb = e.target;
+        if (!cb || cb.getAttribute('data-role') !== 'deal-check') return;
+        var card = cb.closest('.deal');
+        if (!card) return;
+        var id = card.getAttribute('data-id');
+        if (cb.checked) dealDone[id] = true; else delete dealDone[id];
+        card.classList.toggle('done', cb.checked);
+        saveDealDone();
+        var visible = dealItems.filter(function (it) { return !isDealExpired(it); });
+        var doneCount = visible.filter(function (it) { return !!dealDone[it.id]; }).length;
+        $('dealDone').textContent = doneCount + ' / ' + visible.length;
+        toast(cb.checked ? '오늘 참여 완료로 체크했어요' : '체크를 해제했어요');
+      });
+    }
+  }
+
+  function initDeals() {
+    dealDone = loadDealDone();
+    bindDealUi();
+    renderDeals();
+    fetch(DEALS_URL, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        dealItems = Array.isArray(data.items) ? data.items : [];
+        dealsUpdated = data.updated_at || '';
+        if (!dealItems.length) throw new Error('empty');
+        renderDeals();
+        var note = $('dealNote');
+        if (note && data.note) {
+          note.textContent = '기준일 ' + dealsUpdated + '. ' + data.note + ' 카드의 링크는 새 탭으로 열립니다.';
+        }
+      })
+      .catch(function () {
+        dealItems = [];
+        var list = $('dealList');
+        if (list) {
+          list.innerHTML = '';
+          var p = document.createElement('p');
+          p.className = 'deal-empty';
+          p.textContent = '오늘의 쌀먹 목록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
+          list.appendChild(p);
+        }
+      });
+  }
 
   /* ============================ checklist ============================ */
   var CHK_KEY = 'ssalmeok_checklist_v1';
@@ -972,6 +1276,7 @@
   /* ============================ init ============================ */
   calcAff();
   calcGm();
+  initDeals();
 })();
 </script>
 </body>
