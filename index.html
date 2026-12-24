@@ -329,8 +329,10 @@
   .cp-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:9px; margin-top:10px}
   .cp-sec.is-strip .cp-grid{
     display:flex; overflow-x:auto; gap:9px; margin:10px -13px 0; padding:0 13px 6px;
-    scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+    scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; -ms-overflow-style:none;
   }
+  .cp-sec.is-strip .cp-grid::-webkit-scrollbar{display:none}
   .cp-sec.is-strip .cp-card{flex:0 0 44%; min-width:132px; max-width:190px; scroll-snap-align:start}
   .cp-card{
     display:flex; flex-direction:column; min-width:0; overflow:hidden;
