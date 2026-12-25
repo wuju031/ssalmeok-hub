@@ -1,45 +1,30 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "timezone": "Asia/Seoul",
   "note": "2026-12-24 기준 각 기관 공식 페이지에서 기간·경품·참여 방법을 직접 확인한 것만 담았습니다. 마감된 이벤트는 화면에서 자동으로 숨겨집니다. 참여 전 공식 페이지에서 기간·경품을 한 번 더 확인하세요.",
   "categories": [
-    { "key": "all", "label": "전체" },
-    { "key": "quiz", "label": "퀴즈·이벤트" },
-    { "key": "apptech", "label": "앱테크·설문" },
-    { "key": "experience", "label": "체험단" },
-    { "key": "refund", "label": "환급금·지원금" }
+    {
+      "key": "all",
+      "label": "전체"
+    },
+    {
+      "key": "quiz",
+      "label": "퀴즈·이벤트"
+    },
+    {
+      "key": "apptech",
+      "label": "앱테크·설문"
+    },
+    {
+      "key": "experience",
+      "label": "체험단"
+    },
+    {
+      "key": "refund",
+      "label": "환급금·지원금"
+    }
   ],
   "items": [
-    {
-      "id": "nps-webzine-206-ox",
-      "category": "quiz",
-      "badge": "공공기관",
-      "title": "국민연금 웹진 206호 「국민연금을 맞혀라!」 OX 퀴즈",
-      "org": "국민연금공단",
-      "prize": "편의점 기프티콘 15명",
-      "deadline": "2026-12-25T23:30:00+09:00",
-      "deadline_label": "12.25(금) 23:30",
-      "announce": "12.31(수) 17:00",
-      "effort": "쉬움 · OX 3문항",
-      "condition": "누구나 · 로그인 없음 (네이버폼)",
-      "url": "https://www.npswebzine.kr/html/vol206/event-03.php",
-      "verified_at": "2026-12-24"
-    },
-    {
-      "id": "nps-webzine-206-choseong",
-      "category": "quiz",
-      "badge": "공공기관",
-      "title": "국민연금 웹진 206호 초성 퀴즈",
-      "org": "국민연금공단",
-      "prize": "커피 기프티콘 15명",
-      "deadline": "2026-12-25T23:30:00+09:00",
-      "deadline_label": "12.25(금) 23:30",
-      "announce": "12.31(수) 17:00",
-      "effort": "쉬움 · 초성 1문제",
-      "condition": "누구나 · 로그인 없음 · 웹진 이벤트 4종 중복 당첨 불가",
-      "url": "https://www.npswebzine.kr/html/vol206/event-02.php",
-      "verified_at": "2026-12-24"
-    },
     {
       "id": "nia-onewindow-survey",
       "category": "quiz",
@@ -252,21 +237,6 @@
       "verified_at": "2026-12-24"
     },
     {
-      "id": "donghak-dec-quiz",
-      "category": "quiz",
-      "badge": "공공기관",
-      "title": "동학농민혁명기념재단 12월 홈페이지 퀴즈 이벤트",
-      "org": "동학농민혁명기념재단",
-      "prize": "네이버페이 상품권 1만원권 30명",
-      "deadline": "2026-12-25T23:59:00+09:00",
-      "deadline_label": "12.25(금) 24시",
-      "announce": "당첨자 개별 안내",
-      "effort": "쉬움 · 4지선다 1문항",
-      "condition": "누구나 · 이름·휴대폰 입력 + SMS 인증",
-      "url": "https://www.1894.or.kr/main/?menu=346&mode=write&no=23",
-      "verified_at": "2026-12-24"
-    },
-    {
       "id": "mfds-drugsafe-survey",
       "category": "quiz",
       "badge": "공공기관",
@@ -389,7 +359,6 @@
       "url": "http://biowebzine.com/webzine/vol18/sub10.html",
       "verified_at": "2026-12-24"
     },
-
     {
       "id": "toss",
       "category": "apptech",
@@ -531,7 +500,6 @@
       "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?eventNum=1002840&mainCC=a",
       "verified_at": "2026-12-24"
     },
-
     {
       "id": "reviewnote",
       "category": "experience",
@@ -602,7 +570,6 @@
       "url": "https://www.seoulouba.co.kr/",
       "verified_at": "2026-12-24"
     },
-
     {
       "id": "bokjiro-benefit24",
       "category": "refund",
